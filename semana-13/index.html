@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Banderazo · Semana 13</title>
-<meta name="claude:search" content="Resumen semanal de una liga de fantasy NFL de 12 equipos, contado como transmisión deportiva con castigo de árbitro. Tiene la portada del peor puntaje, comunicado del perdedor, cuenta regresiva al siguiente partido, un simulador de puntos, los seis partidos con alineaciones, premios, trivia con tiempo de frases del grupo, con animaciones al acertar o fallar, muro de perdedores y calculadora de playoffs. Fondo verde de campo, letras condensadas, amarillo de bandera de castigo.">
+<meta name="claude:search" content="Resumen semanal de una liga de fantasy NFL de 12 equipos, contado como transmisión deportiva con castigo de árbitro. Tiene la portada del peor puntaje, comunicado del perdedor, cuenta regresiva al siguiente partido, un simulador de puntos, los seis partidos con alineaciones, premios, trivia con tiempo de frases del grupo, con animaciones al acertar o fallar, muro de perdedores, calculadora de playoffs y la sección del ganador de la semana. Fondo verde de campo, letras condensadas, amarillo de bandera de castigo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:ital,wght@0,400;0,500;0,700;1,400&display=swap">
@@ -63,7 +63,7 @@ nav.jump a:hover{border-color:var(--flag);color:var(--flag)}
   <div class="tick"><div class="tick-t" id="ticker"></div></div>
 </div>
 <nav class="jump scroll" aria-label="Secciones">
-  <a href="#trivia" style="border-color:var(--flag);color:var(--flag)">¿Quién dijo?</a><a href="#comunicado">Comunicado</a><a href="#cuenta">Cuenta regresiva</a><a href="#ala">Simulador</a><a href="#partidos">Los 6 partidos</a><a href="#premios">Premios</a><a href="#muro">Muro de pendejos</a><a href="#playoffs">Playoffs</a><a href="#temporada">Temporada</a>
+  <a href="#trivia" style="border-color:var(--flag);color:var(--flag)">¿Quién dijo?</a><a href="#comunicado">Comunicado</a><a href="#cuenta">Cuenta regresiva</a><a href="#ala">Simulador</a><a href="#partidos">Los 6 partidos</a><a href="#premios">Premios</a><a href="#muro">Muro de pendejos</a><a href="#playoffs">Playoffs</a><a href="#temporada">Temporada</a><a href="#coach">Selección del Coach</a>
 </nav>
 
 <style>
@@ -533,6 +533,99 @@ footer{padding:28px max(5vw,16px) 40px;background:#071d12;color:var(--soft);font
   </div>
 </section>
 
+<style>
+.coach{background:linear-gradient(180deg,#0c3320 0%,#1b1404 100%);border-top:4px solid var(--flag);position:relative;overflow:hidden}
+.coach::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% -10%,rgba(255,210,31,.07) 0 6deg,transparent 6deg 18deg);pointer-events:none;animation:rays 40s linear infinite}
+@keyframes rays{to{transform:rotate(360deg)}}
+.coach .in{position:relative}
+.ch-hero{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;margin-top:22px}
+@media(max-width:700px){.ch-hero{grid-template-columns:minmax(0,1fr);text-align:center}}
+.trophy{width:clamp(130px,20vw,200px);margin:0 auto;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(2deg)}}
+.ch-name{font:400 clamp(40px,7vw,80px)/.95 "Anton";text-transform:uppercase}
+.ch-name span{color:var(--flag)}
+.ch-tag{font:700 clamp(18px,2.4vw,24px) "Barlow Condensed";color:var(--flag);margin-top:8px}
+.ch-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+@media(max-width:700px){.ch-stats{justify-content:center}}
+.ch-stats div{background:rgba(255,210,31,.1);border:1px solid rgba(255,210,31,.4);border-radius:12px;padding:8px 14px}
+.ch-stats b{display:block;font:400 28px/1 "Anton";color:var(--flag)}
+.ch-stats span{font:600 13px "Barlow Condensed";color:var(--soft)}
+.car-h{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-top:36px}
+.car-h h3{font-size:clamp(24px,3.4vw,34px)}
+.car-b{display:flex;gap:8px}.car-b button{min-width:48px}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 2px 18px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.card{flex:0 0 clamp(200px,28vw,260px);scroll-snap-align:start;background:#071d12;border:2px solid #3a3208;border-radius:18px;padding:16px;position:relative;overflow:hidden;transition:transform .3s}
+.card:hover{transform:translateY(-6px) rotate(-1deg)}
+.card .pos{font:700 13px "Barlow Condensed";color:var(--soft)}
+.card .nm{font:400 26px/1.05 "Anton";margin-top:6px;text-transform:uppercase}
+.card .pts{font:400 54px/1 "Anton";color:var(--flag);margin-top:10px}
+.card .ln{font-size:14px;color:var(--soft);margin-top:6px}
+.card .rk{position:absolute;top:10px;right:12px;font:400 40px "Anton";color:rgba(255,210,31,.18)}
+.ch-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:30px}
+@media(max-width:760px){.ch-g{grid-template-columns:minmax(0,1fr)}}
+.pollo{background:#071d12;border:2px dashed var(--red);border-radius:18px;padding:18px;text-align:center}
+.pollo h3,.rola h3{font-size:28px}
+.frame{margin:14px auto 10px;max-width:300px;aspect-ratio:4/5;border-radius:14px;position:relative;overflow:hidden;background:repeating-linear-gradient(45deg,#1d2a22 0 14px,#16211a 14px 28px);display:grid;place-items:center}
+.frame .bar{position:absolute;left:-10%;right:-10%;top:42%;background:#141414;color:var(--flag);font:400 clamp(20px,4vw,28px) "Anton";padding:10px;transform:rotate(-12deg);letter-spacing:.02em}
+.frame .q{font:400 120px "Anton";color:rgba(255,255,255,.07)}
+.pollo p{color:var(--soft);font-size:15px}
+.rola{background:#071d12;border:2px solid var(--flag);border-radius:18px;padding:18px;text-align:center}
+.vinyl{width:min(220px,60%);margin:14px auto 6px;animation:spin 4s linear infinite;display:block}
+.rola.paused .vinyl,.rola.paused .eq i{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+.song{font:400 clamp(28px,4.4vw,40px)/1 "Anton";text-transform:uppercase;margin-top:8px}
+.eq{display:flex;gap:4px;justify-content:center;align-items:flex-end;height:40px;margin:12px 0}
+.eq i{width:8px;background:var(--flag);border-radius:3px;animation:eq 1s ease-in-out infinite}
+@keyframes eq{0%,100%{height:8px}50%{height:40px}}
+.rola .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.rola .links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--flag);color:#141414;text-decoration:none;font:700 16px "Barlow Condensed"}
+.rola .links a+a{background:transparent;color:var(--flag);border:2px solid var(--flag)}
+.honor{text-align:center;font:400 clamp(30px,6vw,64px)/1 "Anton";text-transform:uppercase;margin-top:40px;color:var(--flag);text-shadow:0 4px 0 rgba(0,0,0,.4)}
+</style>
+<section class="band coach" id="coach">
+  <div class="in">
+    <h2 class="sec-t">La selección privada del Coach</h2>
+    <p class="sec-s">El ganador de la semana elige el pollo y la rola. Esta semana, otra vez, le tocó al de siempre.</p>
+    <div class="ch-hero">
+      <svg class="trophy" viewBox="0 0 160 180" aria-hidden="true"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#b38f00"/><stop offset=".45" stop-color="#ffe066"/><stop offset="1" stop-color="#c9a000"/></linearGradient></defs><ellipse cx="80" cy="172" rx="52" ry="7" fill="rgba(0,0,0,.4)"/><rect x="44" y="146" width="72" height="20" rx="4" fill="#3a2c05"/><rect x="58" y="122" width="44" height="26" rx="4" fill="url(#tg)"/><path d="M36 18h88v34c0 30-20 52-44 52S36 82 36 52z" fill="url(#tg)"/><path d="M36 30H16c0 26 12 38 26 40M124 30h20c0 26-12 38-26 40" fill="none" stroke="#e6b800" stroke-width="8"/><rect x="74" y="100" width="12" height="24" fill="#c9a000"/><text x="80" y="66" text-anchor="middle" font-family="Anton" font-size="26" fill="#3a2c05">#1</text><path d="M50 24c4 18 8 26 14 32" stroke="rgba(255,255,255,.55)" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+      <div>
+        <div class="ch-name">Coach <span>Porragas</span></div>
+        <p class="ch-tag">Pancho · Orange Crush · ganador de la semana 13</p>
+        <div class="ch-stats">
+          <div><b class="n">166.10</b><span>puntos en la semana 13</span></div>
+          <div><b class="n">6</b><span>veces el más alto del año</span></div>
+          <div><b class="n">9-4</b><span>récord</span></div>
+          <div><b class="n">2,087</b><span>puntos, el más alto de la liga</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="car-h"><h3>Los titulares del Coach</h3><div class="car-b"><button type="button" id="carPrev" aria-label="Anterior">‹</button><button type="button" id="carNext" aria-label="Siguiente">›</button></div></div>
+    <div class="car" id="car" tabindex="0" aria-label="Titulares de Orange Crush en la semana 13"></div>
+
+    <div class="ch-g">
+      <div class="pollo">
+        <h3>El pollo de la semana</h3>
+        <p>Elección del Coach: la novia de Burrow, "para que se motive y deje de echar hueva".</p>
+        <div class="frame"><span class="q">?</span><div class="bar">CENSURADO POR EL COMISIONADO</div></div>
+        <p>La foto se ve en el grupo, donde la mandó el Coach. Aquí nada más le damos el crédito.</p>
+      </div>
+      <div class="rola" id="rola">
+        <h3>La rola de la semana</h3>
+        <svg class="vinyl" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#111"/><circle cx="100" cy="100" r="86" fill="none" stroke="#222" stroke-width="2"/><circle cx="100" cy="100" r="74" fill="none" stroke="#1d1d1d" stroke-width="2"/><circle cx="100" cy="100" r="62" fill="none" stroke="#222" stroke-width="2"/><circle cx="100" cy="100" r="40" fill="#ffd21f"/><text x="100" y="96" text-anchor="middle" font-family="Anton" font-size="13" fill="#141414">ORANGE</text><text x="100" y="112" text-anchor="middle" font-family="Anton" font-size="13" fill="#141414">CRUSH</text><circle cx="100" cy="100" r="5" fill="#111"/><path d="M40 60a70 70 0 0 1 40-30" stroke="rgba(255,255,255,.18)" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+        <p class="song">Burn This Shit Down</p>
+        <div class="eq" aria-hidden="true"><i style="animation-delay:0s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.5s"></i><i style="animation-delay:.15s"></i></div>
+        <p style="color:var(--soft);font-size:15px">Elegida por el Coach. Ponla a todo volumen.</p>
+        <div class="links"><a href="https://open.spotify.com/search/Burn%20This%20Shit%20Down" target="_blank" rel="noopener">Escuchar en Spotify</a><a href="https://www.youtube.com/results?search_query=Burn+This+Shit+Down" target="_blank" rel="noopener">Buscar en YouTube</a></div>
+        <button type="button" id="rolaBtn" style="margin-top:12px">Pausar el disco</button>
+      </div>
+    </div>
+    <p class="honor">Honor a quien honor merece</p>
+  </div>
+</section>
+
+
 <footer>
   <div class="in">Fuente de todos los números: ESPN Fantasy, Liga Dr. Grant 2026 (semanas 1 a 13) y marcadores NFL de la semana 13. Frases: grupo de WhatsApp de la liga. Redactó el pendejo de la semana, con ayuda de IA porque no le alcanza el talento ni la banca.</div>
 </footer>
@@ -851,6 +944,19 @@ function cd(){const now=Date.now();let k=KO.findIndex(x=>Date.parse(x.t)>now);
 const PO_T=Date.parse("2026-12-18T01:15:00Z");document.getElementById("poSub").textContent=`Ronda de comodines · ${fmt.format(new Date(PO_T))} (hora de tu celular)`;
 function pcd(){const s=Math.max(0,Math.floor((PO_T-Date.now())/1000));const v=[String(Math.floor(s/86400)),String(Math.floor(s%86400/3600)).padStart(2,"0"),String(Math.floor(s%3600/60)).padStart(2,"0"),String(s%60).padStart(2,"0")];["pD","pH","pM","pS"].forEach((id,i)=>{const el=document.getElementById(id);if(el.textContent!==v[i]){el.textContent=v[i];el.classList.remove("tick");void el.offsetWidth;el.classList.add("tick")}});if(!s)document.querySelector(".po-cd .cd-t").textContent="¡Ya empezaron los playoffs!"}
 cd();pcd();setInterval(()=>{cd();pcd()},1000);
+
+/* coach carousel */
+const CS=R[2].filter(x=>x.s!=="BE"&&x.s!=="IR").sort((a,b)=>b.p-a.p);
+const car=document.getElementById("car");
+car.innerHTML=CS.map((x,i)=>`<div class="card"><span class="rk">#${i+1}</span><div class="pos">${esc(x.s)} · ${esc(PRO[x.pro]||"")}</div><div class="nm">${esc(x.n)}</div><div class="pts n">${f2(x.p)}</div><div class="ln">${esc(line(x))}</div></div>`).join("");
+const step=()=>car.firstElementChild.getBoundingClientRect().width+14;
+const go=d=>{const max=car.scrollWidth-car.clientWidth;let t=car.scrollLeft+d*step();if(t>max+5)t=0;if(t<-5)t=max;car.scrollTo({left:t,behavior:"smooth"})};
+document.getElementById("carPrev").onclick=()=>go(-1);document.getElementById("carNext").onclick=()=>go(1);
+car.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+let carHold=false;["pointerenter","touchstart","focusin"].forEach(ev=>car.addEventListener(ev,()=>carHold=true,{passive:true}));["pointerleave","focusout"].forEach(ev=>car.addEventListener(ev,()=>carHold=false));
+const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!rm)setInterval(()=>{if(!carHold&&document.visibilityState==="visible")go(1)},2800);
+document.getElementById("rolaBtn").onclick=e=>{const r=document.getElementById("rola");r.classList.toggle("paused");e.target.textContent=r.classList.contains("paused")?"Darle play al disco":"Pausar el disco"};
 
 /* quiz */
 const Q=[
