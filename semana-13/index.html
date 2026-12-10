@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Banderazo · Semana 13</title>
-<meta name="claude:search" content="Resumen semanal de una liga de fantasy NFL de 12 equipos, contado como transmisión deportiva con castigo de árbitro. Tiene la portada del peor puntaje, comunicado del perdedor, un simulador de puntos, los seis partidos con alineaciones, premios, trivia con tiempo de frases del grupo, con animaciones al acertar o fallar, muro de perdedores y calculadora de playoffs. Fondo verde de campo, letras condensadas, amarillo de bandera de castigo.">
+<meta name="claude:search" content="Resumen semanal de una liga de fantasy NFL de 12 equipos, contado como transmisión deportiva con castigo de árbitro. Tiene la portada del peor puntaje, comunicado del perdedor, cuenta regresiva al siguiente partido, un simulador de puntos, los seis partidos con alineaciones, premios, trivia con tiempo de frases del grupo, con animaciones al acertar o fallar, muro de perdedores y calculadora de playoffs. Fondo verde de campo, letras condensadas, amarillo de bandera de castigo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:ital,wght@0,400;0,500;0,700;1,400&display=swap">
@@ -63,7 +63,7 @@ nav.jump a:hover{border-color:var(--flag);color:var(--flag)}
   <div class="tick"><div class="tick-t" id="ticker"></div></div>
 </div>
 <nav class="jump scroll" aria-label="Secciones">
-  <a href="#trivia" style="border-color:var(--flag);color:var(--flag)">¿Quién dijo?</a><a href="#comunicado">Comunicado</a><a href="#ala">Simulador</a><a href="#partidos">Los 6 partidos</a><a href="#premios">Premios</a><a href="#muro">Muro de pendejos</a><a href="#playoffs">Playoffs</a><a href="#temporada">Temporada</a>
+  <a href="#trivia" style="border-color:var(--flag);color:var(--flag)">¿Quién dijo?</a><a href="#comunicado">Comunicado</a><a href="#cuenta">Cuenta regresiva</a><a href="#ala">Simulador</a><a href="#partidos">Los 6 partidos</a><a href="#premios">Premios</a><a href="#muro">Muro de pendejos</a><a href="#playoffs">Playoffs</a><a href="#temporada">Temporada</a>
 </nav>
 
 <style>
@@ -169,6 +169,64 @@ nav.jump a:hover{border-color:var(--flag);color:var(--flag)}
     </div>
   </div>
 </section>
+
+<style>
+.cd{background:#071d12;border-top:4px solid var(--flag);border-bottom:4px solid var(--flag);text-align:center}
+.cd-k{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font:800 15px "Barlow Condensed";padding:5px 12px;border-radius:6px}
+.cd-k i{width:9px;height:9px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+.cd-t{font-size:clamp(30px,5vw,48px);margin:12px 0 4px;text-transform:uppercase}
+.cd-s{color:var(--soft);font:600 18px "Barlow Condensed"}
+.clock{display:flex;justify-content:center;gap:clamp(8px,2vw,18px);margin:22px 0 10px;flex-wrap:nowrap}
+.unit{background:#0f3d27;border:2px solid #24543a;border-radius:14px;padding:12px 8px 8px;min-width:clamp(68px,17vw,130px);position:relative;overflow:hidden}
+.unit::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(0,0,0,.35)}
+.unit b{display:block;font:400 clamp(44px,10vw,92px)/1 "Anton";font-variant-numeric:tabular-nums;color:var(--flag)}
+.unit b.tick{animation:tk2 .35s ease-out}
+@keyframes tk2{from{transform:translateY(-14px);opacity:.3}to{transform:none;opacity:1}}
+.unit span{display:block;font:700 13px "Barlow Condensed";color:var(--soft);margin-top:6px}
+.cd-who{max-width:900px;margin:24px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;text-align:left}
+.cw{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.cw b{display:block;font:700 16px "Barlow Condensed"}
+.cw span{font-size:14px;color:var(--soft)}
+.cw.me{border-color:var(--red)}
+.cd-n{font-size:14px;color:var(--soft);margin-top:12px}
+.po-cd{margin-top:40px;padding-top:32px;border-top:1px dashed var(--line)}.clock.small .unit b{font-size:clamp(34px,7vw,64px);color:var(--ink)}.bracket{max-width:900px;margin:18px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;text-align:left}.br{background:rgba(255,210,31,.07);border:1px solid rgba(255,210,31,.35);border-radius:12px;padding:12px}.br b{display:block;font:700 17px "Barlow Condensed";color:var(--flag);margin-bottom:4px}.br span{display:block;font-size:15px}.br em{display:block;font-size:14px;color:var(--soft);margin-top:4px}.cd-next{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.cd-next span{font:600 15px "Barlow Condensed";border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--soft)}
+.cd-next span.on{border-color:var(--flag);color:var(--flag)}
+</style>
+<section class="band cd" id="cuenta">
+  <div class="in">
+    <span class="cd-k"><i></i>CUENTA REGRESIVA · SEMANA 14</span>
+    <h2 class="cd-t" id="cdTitle">Arranca la última semana</h2>
+    <p class="cd-s" id="cdSub"></p>
+    <div class="clock" role="timer" aria-live="off">
+      <div class="unit"><b id="cdD">0</b><span>días</span></div>
+      <div class="unit"><b id="cdH">00</b><span>horas</span></div>
+      <div class="unit"><b id="cdM">00</b><span>minutos</span></div>
+      <div class="unit"><b id="cdS">00</b><span>segundos</span></div>
+    </div>
+    <div class="cd-next" id="cdNext"></div>
+    <div class="cd-who" id="cdWho"></div>
+    <p class="cd-n" id="cdNote"></p>
+    <div class="po-cd">
+      <span class="cd-k" style="background:var(--flag);color:#141414"><i style="background:#141414"></i>PLAYOFFS LIGA DR. GRANT</span>
+      <h3 class="cd-t" style="font-size:clamp(26px,4vw,40px)">Arrancan los playoffs</h3>
+      <p class="cd-s" id="poSub"></p>
+      <div class="clock small" role="timer" aria-live="off">
+        <div class="unit"><b id="pD">0</b><span>días</span></div>
+        <div class="unit"><b id="pH">00</b><span>horas</span></div>
+        <div class="unit"><b id="pM">00</b><span>minutos</span></div>
+        <div class="unit"><b id="pS">00</b><span>segundos</span></div>
+      </div>
+      <div class="bracket">
+        <div class="br"><b>Semana 15 · Comodines</b><span>3º contra 6º</span><span>4º contra 5º</span><em>El 1º y el 2º descansan</em></div>
+        <div class="br"><b>Semana 16 · Semifinales</b><span>1º contra el ganador de 4º-5º</span><span>2º contra el ganador de 3º-6º</span></div>
+        <div class="br"><b>Semana 17 · Final</b><span>Uno se lleva la gloria</span><em>Y alguien sigue escribiendo resúmenes</em></div>
+      </div>
+      <p class="cd-n">Cuenta hasta el primer partido de la semana 15 (49ers en Chargers). Los sembrados salen el lunes, después del último partido de la semana 14. Juega con la calculadora de playoffs más abajo para ver cómo podría quedar.</p>
+    </div>
+  </div>
+</section>
+
 
 <style>
 #trivia{background:radial-gradient(120% 80% at 50% 0%,#1d6b43 0%,#0c3320 65%);position:relative;overflow:hidden;border-top:4px solid var(--flag);border-bottom:4px solid var(--flag)}
@@ -769,6 +827,30 @@ document.getElementById("games").innerHTML=G.map(g=>{const pa=WK[g.a][12],pb=WK[
 const PJ={1:147.4,2:152.8,3:127.8,4:134.7,6:136.2,7:116.4,8:121.2,9:122.5,10:128.4,11:137.0,12:142.2,13:140.8};
 const w13=IDS.map(i=>({i,v:WK[i][12]})).sort((a,b)=>b.v-a.v);const mx=180;
 document.getElementById("wbars").innerHTML=w13.map((x,k)=>`<div class="wb ${k===0?"hi":k===w13.length-1?"lo":""}" title="${esc(T[x.i].n)}: ${f2(x.v)} (proy. ${PJ[x.i]})"><span class="nm">${esc(T[x.i].s)}</span><div class="tr"><div class="bar" style="width:${x.v/mx*100}%"></div><div class="pj" style="left:${PJ[x.i]/mx*100}%"></div></div><span class="v n">${f2(x.v)}</span></div>`).join("");
+
+/* countdown */
+const KO=[
+ {t:"2026-12-11T01:15:00Z",n:"Minnesota en New England",tt:"Arranca la última semana",
+  who:[["Águila","Justin Jefferson"],["Ciclopentano","Vikings D/ST y Jordan Mason"],["White Eagles","Aaron Jones y Dallas Turner"],["Capitán V.H.","Rhamondre Stevenson"],["San Angel","T.J. Hockenson"],["Ragnarok","Will Reichard"]],
+  note:"Titulares de la liga que juegan este partido, según ESPN al publicar esto (las alineaciones todavía pueden cambiar). Tomasito no tiene a nadie: Cashman está en su banca. Y ojo: Dallas descansa esta semana, así que Dak y Javonte también. Tomasito debería descansar con ellos."},
+ {t:"2026-12-13T18:00:00Z",n:"Nueve partidos al mismo tiempo",tt:"Domingo de fantasy",who:[],note:"Aquí se decide el último boleto a playoffs: Águila contra el Doc, y San Angel contra Ragnarok."},
+ {t:"2026-12-15T01:15:00Z",n:"Pittsburgh en Jacksonville",tt:"El último partido de la temporada regular",who:[],note:"Si a alguien le falta un punto, aquí lo va a sufrir."}
+];
+const fmt=new Intl.DateTimeFormat("es-MX",{weekday:"long",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+let lastS=-1;
+function cd(){const now=Date.now();let k=KO.findIndex(x=>Date.parse(x.t)>now);
+ if(k<0){document.getElementById("cdTitle").textContent="Se acabó la temporada regular";document.getElementById("cdSub").textContent="Ahora sí: playoffs.";["cdD","cdH","cdM","cdS"].forEach(i=>document.getElementById(i).textContent="0");return}
+ const x=KO[k],ms=Date.parse(x.t)-now,s=Math.floor(ms/1000);
+ const D=Math.floor(s/86400),H=Math.floor(s%86400/3600),M=Math.floor(s%3600/60),S=s%60;
+ const set=(id,v)=>{const el=document.getElementById(id);if(el.textContent!==v){el.textContent=v;el.classList.remove("tick");void el.offsetWidth;el.classList.add("tick")}};
+ set("cdD",String(D));set("cdH",String(H).padStart(2,"0"));set("cdM",String(M).padStart(2,"0"));set("cdS",String(S).padStart(2,"0"));
+ if(lastS!==k){lastS=k;document.getElementById("cdTitle").textContent=x.tt;document.getElementById("cdSub").textContent=`${x.n} · ${fmt.format(new Date(x.t))} (hora de tu celular)`;
+  document.getElementById("cdNext").innerHTML=KO.map((y,i)=>`<span class="${i===k?"on":""}">${esc(new Intl.DateTimeFormat("es-MX",{weekday:"long",hour:"numeric",minute:"2-digit"}).format(new Date(y.t)))}</span>`).join("");
+  document.getElementById("cdWho").innerHTML=x.who.map(w=>`<div class="cw"><b>${esc(w[0])}</b><span>${esc(w[1])}</span></div>`).join("");
+  document.getElementById("cdNote").textContent=x.note}}
+const PO_T=Date.parse("2026-12-18T01:15:00Z");document.getElementById("poSub").textContent=`Ronda de comodines · ${fmt.format(new Date(PO_T))} (hora de tu celular)`;
+function pcd(){const s=Math.max(0,Math.floor((PO_T-Date.now())/1000));const v=[String(Math.floor(s/86400)),String(Math.floor(s%86400/3600)).padStart(2,"0"),String(Math.floor(s%3600/60)).padStart(2,"0"),String(s%60).padStart(2,"0")];["pD","pH","pM","pS"].forEach((id,i)=>{const el=document.getElementById(id);if(el.textContent!==v[i]){el.textContent=v[i];el.classList.remove("tick");void el.offsetWidth;el.classList.add("tick")}});if(!s)document.querySelector(".po-cd .cd-t").textContent="¡Ya empezaron los playoffs!"}
+cd();pcd();setInterval(()=>{cd();pcd()},1000);
 
 /* quiz */
 const Q=[
